@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SpellChecker — BST Engine</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+
+  <div class="scanline"></div>
+
+  <div class="app-shell">
+
+    <!-- ── Title Bar ── -->
+    <header class="titlebar">
+      <div class="titlebar-dots">
+        <span class="dot dot-red"></span>
+        <span class="dot dot-yellow"></span>
+        <span class="dot dot-green"></span>
+      </div>
+      <span class="titlebar-label">spellchecker.c — BST Engine</span>
+      <div class="titlebar-right">
+        <span class="badge">v1.0.0</span>
+      </div>
+    </header>
+
+    <!-- ── Activity Bar (decorative sidebar icons) ── -->
+    <div class="activity-bar">
+      <div class="activity-icon active" title="Explorer">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 7h6l2 2h10v11H3z"/></svg>
+      </div>
+      <div class="activity-icon" title="Search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      </div>
+      <div class="activity-icon" title="Terminal">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+      </div>
+    </div>
+
+    <!-- ── Sidebar ── -->
+    <aside class="sidebar">
+      <p class="sidebar-title">EXPLORER</p>
+      <ul class="file-tree">
+        <li class="tree-folder open">
+          <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+          <svg class="icon-folder" viewBox="0 0 24 24" fill="currentColor"><path d="M3 7h6l2 2h10v11H3z"/></svg>
+          SpellChecker_Project
+        </li>
+        <li class="tree-folder open sub">
+          <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+          <svg class="icon-folder" viewBox="0 0 24 24" fill="currentColor"><path d="M3 7h6l2 2h10v11H3z"/></svg>
+          backend
+        </li>
+        <li class="tree-file sub-2 c-file">
+          <svg class="icon-file" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+          spellchecker.c
+        </li>
+        <li class="tree-file sub-2 dict-file">
+          <svg class="icon-file" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+          dictionary.txt
+        </li>
+        <li class="tree-file sub py-file active-file">
+          <svg class="icon-file" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+          app.py
+        </li>
+        <li class="tree-folder open sub">
+          <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+          <svg class="icon-folder" viewBox="0 0 24 24" fill="currentColor"><path d="M3 7h6l2 2h10v11H3z"/></svg>
+          templates
+        </li>
+        <li class="tree-file sub-2 html-file">
+          <svg class="icon-file" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+          index.html
+        </li>
+      </ul>
+    </aside>
+
+    <!-- ── Main Editor Area ── -->
+    <main class="editor-area">
+
+      <!-- Tab bar -->
+      <div class="tabs">
+        <div class="tab active">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
+          spellcheck.live
+        </div>
+        <div class="tab-spacer"></div>
+      </div>
+
+      <!-- Editor Content -->
+      <div class="editor-content">
+
+        <!-- Line numbers decorative strip -->
+        <div class="line-numbers" aria-hidden="true">
+          <span>1</span><span>2</span><span>3</span><span>4</span>
+          <span>5</span><span>6</span><span>7</span><span>8</span>
+          <span>9</span><span>10</span>
+        </div>
+
+        <!-- Main widget -->
+        <div class="widget-wrap">
+
+          <div class="widget-header">
+            <span class="prompt-symbol">$</span>
+            <span class="widget-title">BST Spell Checker</span>
+            <span class="tag">O(log n)</span>
+          </div>
+
+          <p class="widget-subtitle">
+            Type any English word. The C engine searches a 40k-word BST and returns a verdict in milliseconds.
+          </p>
+
+          <div class="input-group">
+            <label class="input-label" for="wordInput">// Enter word to check</label>
+            <div class="input-wrapper">
+              <span class="input-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+              </span>
+              <input
+                type="text"
+                id="wordInput"
+                class="word-input"
+                placeholder="e.g. algorithm"
+                autocomplete="off"
+                spellcheck="false"
+              />
+              <button class="check-btn" id="checkBtn">
+                <span class="btn-text">Check</span>
+                <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <!-- Terminal Output -->
+          <div class="terminal" id="terminal">
+            <div class="terminal-bar">
+              <span class="term-circle"></span>
+              <span class="term-circle"></span>
+              <span class="term-circle"></span>
+              <span class="term-title">OUTPUT — spellchecker.exe</span>
+            </div>
+            <div class="terminal-body" id="terminalBody">
+              <div class="term-line init-line">
+                <span class="term-prompt">→</span>
+                <span class="term-text muted">Awaiting input… BST loaded with 40,000 nodes.</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Stats row -->
+          <div class="stats-row">
+            <div class="stat-pill" id="statChecked">
+              <span class="stat-label">Checked</span>
+              <span class="stat-value" id="countChecked">0</span>
+            </div>
+            <div class="stat-pill correct-pill" id="statCorrect">
+              <span class="stat-label">✓ Correct</span>
+              <span class="stat-value" id="countCorrect">0</span>
+            </div>
+            <div class="stat-pill incorrect-pill" id="statIncorrect">
+              <span class="stat-label">✗ Incorrect</span>
+              <span class="stat-value" id="countIncorrect">0</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </main>
+
+  </div>
+
+  <!-- Status Bar -->
+  <footer class="statusbar">
+    <span class="status-item">⎇ main</span>
+    <span class="status-item">BST Engine</span>
+    <span class="status-item status-ready" id="statusMsg">Ready</span>
+    <span class="status-spacer"></span>
+    <span class="status-item">Python 3 · Flask</span>
+    <span class="status-item">UTF-8</span>
+    <span class="status-item">C99</span>
+  </footer>
+
+  <script src="/static/script.js"></script>
+</body>
+</html>
